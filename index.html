@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aila Boutique — متسوّقة شخصية من الصين</title>
+<meta name="description" content="Aila Boutique: شنط وملابس وأحذية وإكسسوارات، والطلب برسالة واتساب. التوصيل لدول الخليج.">
+<!-- العنوان الحالي مؤقت؛ احذف السطر التالي عند ربط الدومين الخاص بالمتجر -->
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FBF6F1">
+<meta property="og:title" content="Aila Boutique">
+<meta property="og:description" content="شنط وملابس وأحذية وإكسسوارات — الطلب عبر واتساب">
+<meta property="og:image" content="assets/aila-logo.png">
+<link rel="icon" href="assets/aila-logo.png">
+<link rel="apple-touch-icon" href="assets/aila-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Noto+Naskh+Arabic:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FBF6F1; --surface:#FFFFFF; --peach:#F7E6DA; --peach-2:#F1D8C6;
+    --brand:#E5824F; --brand-deep:#9E4E28; --ink:#3A3330; --muted:#6E6560; --line:#EEDFD3;
+    --wa:#1E7A4C; --radius:20px;
+    --sans:"IBM Plex Sans Arabic","Geeza Pro","Segoe UI",Tahoma,system-ui,sans-serif;
+    --serif:"Noto Naskh Arabic","Geeza Pro",serif;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:76px}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.75;font-size:16px;overflow-x:hidden}
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  button{font-family:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  :focus-visible{outline:3px solid var(--brand);outline-offset:3px;border-radius:10px}
+  .ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+  h1,h2,h3{font-weight:600}
+  h2{font-family:var(--serif);font-size:clamp(22px,5.4vw,30px);line-height:1.5;margin:0 0 6px}
+  .kicker{color:var(--brand-deep);font-size:14px;font-weight:500;margin:0 0 4px}
+  .sub{color:var(--muted);margin:0;max-width:36em}
+
+  /* Header */
+  header{position:sticky;top:0;z-index:30;background:rgba(251,246,241,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .bar{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo img{height:42px;width:auto}
+  .actions{display:flex;gap:8px;align-items:center}
+  .pill{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:40px;min-width:40px;padding:0 13px;border-radius:999px;border:1px solid var(--line);background:var(--surface);text-decoration:none;font-size:14px;font-weight:500;color:var(--ink);cursor:pointer}
+  .pill svg{width:18px;height:18px;flex:0 0 auto}
+  .pill.lang{font-family:system-ui,sans-serif;font-size:13px;letter-spacing:.04em}
+  @media (max-width:420px){.pill .lbl{display:none}}
+
+  /* Hero */
+  .hero{padding-block:34px 18px}
+  .hero-in{display:grid;gap:26px;align-items:center}
+  @media (min-width:880px){.hero-in{grid-template-columns:1.05fr .95fr;gap:56px}.hero{padding-block:64px 36px}}
+  .arch{position:relative;margin:0 auto;width:min(240px,62vw);aspect-ratio:4/4.4;border-radius:999px 999px 28px 28px;background:linear-gradient(180deg,var(--peach) 0%,var(--peach-2) 100%);display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .arch::before{content:"";position:absolute;inset:14px;border-radius:999px 999px 18px 18px;border:1px solid rgba(158,78,40,.22)}
+  .arch img{width:74%;position:relative}
+  @media (min-width:880px){.arch{order:2;width:380px}}
+  .hero-text{text-align:center}
+  @media (min-width:880px){.hero-text{text-align:start}}
+  .hero h1{font-family:var(--serif);font-size:clamp(27px,7.4vw,44px);line-height:1.45;margin:0 0 10px}
+  .hero h1 em{font-style:normal;color:var(--brand-deep)}
+  .hero .sub{margin-inline:auto;font-size:16.5px}
+  @media (min-width:880px){.hero .sub{margin-inline:0}}
+  .cta{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:22px}
+  @media (min-width:880px){.cta{justify-content:flex-start}}
+  .btn{display:inline-flex;align-items:center;gap:8px;height:50px;padding:0 22px;border-radius:999px;text-decoration:none;font-weight:500;font-size:15.5px;border:1px solid transparent;cursor:pointer}
+  .btn svg{width:19px;height:19px;flex:0 0 auto}
+  .btn.dark{background:var(--ink);color:#fff}
+  .btn.light{background:var(--surface);border-color:var(--line);color:var(--ink)}
+  .btn.wa{background:var(--wa);color:#fff}
+  .facts{list-style:none;padding:0;margin:26px 0 0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;color:var(--muted);font-size:14.5px}
+  @media (min-width:880px){.facts{justify-content:flex-start}}
+  .facts li{display:flex;align-items:center;gap:7px}
+  .facts svg{width:17px;height:17px;color:var(--brand-deep)}
+
+  /* Catalog */
+  .catalog{padding-block:34px 46px}
+  .cat-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:10px 20px;margin-bottom:16px}
+  .filters{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;margin:0 -2px 8px;scrollbar-width:none}
+  .filters::-webkit-scrollbar{display:none}
+  .filter{flex:0 0 auto;height:40px;padding:0 17px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-size:14.5px;color:var(--ink);cursor:pointer}
+  .filter[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+  .filter small{opacity:.65;margin-inline-start:4px;font-size:12.5px}
+  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  @media (min-width:720px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}}
+  @media (min-width:1040px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
+  .thumb{position:relative;aspect-ratio:4/4.3;display:flex;align-items:flex-end;justify-content:center;padding:14px 14px 0;transition:background-color .35s ease}
+  .thumb .win{width:78%;height:86%;border-radius:999px 999px 0 0;background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;transition:background-color .35s ease}
+  .thumb.light .win{background:rgba(255,255,255,.42)}
+  .thumb svg{width:56%;height:auto;color:rgba(255,255,255,.92);transition:color .35s ease}
+  .thumb.light svg{color:rgba(58,51,48,.78)}
+  .tag{position:absolute;top:10px;inset-inline-start:10px;background:rgba(255,255,255,.9);color:var(--ink);font-size:12px;border-radius:999px;padding:1px 10px}
+  .body{padding:12px 12px 14px;display:flex;flex-direction:column;gap:7px;flex:1}
+  .name{font-size:15.5px;line-height:1.55;margin:0}
+  .note{font-size:13.3px;color:var(--muted);margin:0;line-height:1.65;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .opt{display:flex;flex-direction:column;gap:5px}
+  .opt-l{font-size:12.5px;color:var(--muted)}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chip{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:3px 10px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-size:13px;color:var(--ink);cursor:pointer;line-height:1.3}
+  .chip i{width:13px;height:13px;border-radius:50%;border:1px solid rgba(0,0,0,.12);flex:0 0 auto}
+  .chip[aria-pressed="true"]{border-color:var(--ink);background:var(--surface);box-shadow:inset 0 0 0 1px var(--ink)}
+  .price{margin-top:auto;padding-top:4px;font-size:16px;font-weight:600;color:var(--brand-deep)}
+  .price small{font-weight:500;font-size:13px}
+  .price.ask{font-weight:500;font-size:14px;color:var(--muted)}
+  .order{display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:8px 10px;border-radius:13px;background:var(--wa);color:#fff;text-decoration:none;font-size:14.5px;font-weight:500;text-align:center;line-height:1.35}
+  .order svg{width:18px;height:18px;flex:0 0 auto}
+  .see{display:inline-flex;align-items:center;justify-content:center;gap:5px;font-size:12.5px;white-space:nowrap;color:var(--muted);text-decoration:none;padding:4px 0 0}
+  .see svg{width:14px;height:14px}
+  .see:hover{color:var(--ink)}
+  .order .s{display:none}
+  @media (max-width:719px){.order .f{display:none}.order .s{display:inline}}
+  @media (max-width:380px){.body{padding:10px 10px 12px}.name{font-size:14.5px}.chip{padding:3px 8px;font-size:12.5px}}
+
+  /* Bands */
+  .section{padding-block:48px}
+  .band{background:var(--surface);border-block:1px solid var(--line)}
+  .special{display:grid;gap:22px}
+  @media (min-width:880px){.special{grid-template-columns:1fr 1.1fr;gap:48px;align-items:start}}
+  .also{margin-top:16px;padding:14px 16px;border-radius:16px;background:var(--peach);font-size:14.5px}
+  .also b{font-weight:600}
+  label.big{display:block;font-weight:500;margin-bottom:8px}
+  textarea{width:100%;min-height:128px;resize:vertical;border:1px solid var(--line);border-radius:16px;padding:12px 14px;font-family:inherit;font-size:16px;background:var(--bg);color:var(--ink);line-height:1.7}
+  textarea:focus{outline:none;border-color:var(--brand)}
+  .hint{font-size:13px;color:var(--muted);margin-top:8px}
+
+  .steps{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:12px}
+  @media (min-width:760px){.steps{grid-template-columns:repeat(3,1fr);gap:20px}}
+  .steps li{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;display:flex;gap:14px;align-items:flex-start}
+  .num{flex:0 0 auto;width:36px;height:36px;border-radius:50%;background:var(--peach);color:var(--brand-deep);display:flex;align-items:center;justify-content:center;font-weight:600}
+  .steps h3{margin:0 0 2px;font-size:16px}
+  .steps p{margin:0;color:var(--muted);font-size:14.5px}
+
+  .tt{display:grid;gap:18px;align-items:center;text-align:center;justify-items:center}
+  @media (min-width:880px){.tt{grid-template-columns:auto 1fr auto;text-align:start;justify-items:start;gap:28px}}
+  .tt-badge{width:72px;height:72px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center}
+  .tt-badge svg{width:32px;height:32px}
+
+  footer{padding-block:36px 96px;text-align:center;color:var(--muted);font-size:14px}
+  footer img{height:56px;width:auto;margin:0 auto 14px}
+  .socials{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:0 0 16px;padding:0;list-style:none}
+
+  .float-wa{position:fixed;bottom:18px;right:18px;z-index:40;width:56px;height:56px;border-radius:50%;background:var(--wa);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(30,122,76,.32)}
+  .float-wa svg{width:28px;height:28px}
+
+  html[lang="en"] body{font-family:"Segoe UI",system-ui,-apple-system,sans-serif}
+  html[lang="en"] h1,html[lang="en"] h2{font-family:Georgia,"Times New Roman",serif}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#top" aria-label="Aila Boutique"><img src="assets/aila-logo.png" alt="Aila Boutique" width="67" height="42"></a>
+    <div class="actions">
+      <a class="pill" data-tiktok target="_blank" rel="noopener" aria-label="TikTok @aila.5555"><svg aria-hidden="true"><use href="#i-tt"/></svg><span class="lbl ltr">@aila.5555</span></a>
+      <a class="pill" data-wa-hello target="_blank" rel="noopener" aria-label="WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg></a>
+      <button class="pill lang" id="lang" type="button" aria-label="Switch language">EN</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-in">
+      <div class="arch"><img src="assets/aila-logo.png" alt="Aila Boutique" width="300" height="188"></div>
+      <div class="hero-text">
+        <p class="kicker" data-i18n="kicker">متسوّقة شخصية من الصين</p>
+        <h1 data-i18n-html="h1">قطع مختارة بعناية،<br><em>تطلبينها برسالة واحدة</em></h1>
+        <p class="sub" data-i18n="lead">شنط وملابس وأحذية وإكسسوارات. اختاري القطعة واللون، ويفتح لك واتساب برسالة جاهزة باسمها.</p>
+        <div class="cta">
+          <a class="btn dark" href="#shop"><span data-i18n="ctaShop">تصفّحي القطع</span></a>
+          <a class="btn light" data-tiktok target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-tt"/></svg><span data-i18n="ctaTt">الجديد على تيك توك</span></a>
+        </div>
+        <ul class="facts">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17" cy="17.5" r="1.6"/></svg><span data-i18n="f1">التوصيل لدول الخليج</span></li>
+          <li><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-i18n="f2">الطلب والاستفسار عبر واتساب</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10a8 8 0 0 1 16 0v10"/><path d="M4 20h16"/></svg><span data-i18n="f3">طلبات خاصة حسب رغبتك</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="catalog wrap" id="shop" aria-labelledby="t-shop">
+    <div class="cat-head">
+      <div>
+        <p class="kicker" data-i18n="shopKicker">التشكيلة الحالية</p>
+        <h2 id="t-shop" data-i18n="shopTitle">القطع المتوفرة</h2>
+      </div>
+      <p class="sub" data-i18n="shopSub">اختاري اللون أو المقاس داخل البطاقة، ويدخل اختيارك في رسالة الطلب.</p>
+    </div>
+    <div class="filters" id="filters" role="toolbar" aria-label="الفئات"></div>
+    <div class="grid" id="grid" aria-live="polite"></div>
+  </section>
+
+  <section class="section band" id="special" aria-labelledby="t-special">
+    <div class="wrap special">
+      <div>
+        <p class="kicker" data-i18n="spKicker">طلب خاص</p>
+        <h2 id="t-special" data-i18n="spTitle">تبحثين عن قطعة معيّنة؟</h2>
+        <p class="sub" data-i18n="spText">اكتبي ما تبحثين عنه — الوصف أو اللون أو المقاس — ونرد عليك بالتوفر والسعر.</p>
+        <div class="also" data-i18n-html="also"><b>وعندنا أيضاً:</b> عود هندي فاخر، زيوت، وكريمات سعودية — اسألينا عنها.</div>
+      </div>
+      <div>
+        <label class="big" for="req" data-i18n="spLabel">ماذا تريدين أن نوفّر لك؟</label>
+        <textarea id="req" data-i18n-ph="spPh" placeholder="مثال: شنطة كتف بيج متوسطة الحجم"></textarea>
+        <div class="hint" data-i18n="spHint">لا يُحفظ ما تكتبينه في الموقع؛ يُنقل فقط إلى رسالة واتساب عند الضغط على الزر.</div>
+        <a class="btn wa" id="send" target="_blank" rel="noopener" style="margin-top:14px"><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-i18n="spBtn">أرسلي الطلب عبر واتساب</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap" aria-labelledby="t-how">
+    <p class="kicker" data-i18n="howKicker">بسيطة</p>
+    <h2 id="t-how" data-i18n="howTitle">طريقة الطلب</h2>
+    <ol class="steps">
+      <li><span class="num">1</span><div><h3 data-i18n="s1t">اختاري القطعة</h3><p data-i18n="s1p">وحدّدي اللون أو المقاس إن وُجد.</p></div></li>
+      <li><span class="num">2</span><div><h3 data-i18n="s2t">اضغطي «اطلبي عبر واتساب»</h3><p data-i18n="s2p">تنفتح محادثة فيها رسالة جاهزة بتفاصيل القطعة.</p></div></li>
+      <li><span class="num">3</span><div><h3 data-i18n="s3t">نؤكّد معك التفاصيل</h3><p data-i18n="s3p">التوفّر وطريقة الدفع والتوصيل.</p></div></li>
+    </ol>
+  </section>
+
+  <section class="section band" aria-labelledby="t-tt">
+    <div class="wrap tt">
+      <div class="tt-badge"><svg aria-hidden="true"><use href="#i-tt"/></svg></div>
+      <div>
+        <h2 id="t-tt" data-i18n="ttTitle">كل جديد ينزل أولاً على تيك توك</h2>
+        <p class="sub" data-i18n="ttText">صور وفيديو لكل قطعة من قريب. تابعينا لتصلك التشكيلات الجديدة.</p>
+      </div>
+      <a class="btn dark" data-tiktok target="_blank" rel="noopener"><span data-i18n="ttBtn">تابعي</span>&nbsp;<span class="ltr">@aila.5555</span></a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="assets/aila-logo.png" alt="Aila Boutique" width="89" height="56">
+    <ul class="socials">
+      <li><a class="pill" data-tiktok target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-tt"/></svg><span class="ltr">@aila.5555</span></a></li>
+      <li><a class="pill" data-snap target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5c2.9 0 5.1 2.2 5.1 5.3v2.1c.4.2.9.1 1.4-.1.6-.2 1.1.5.6 1-.5.4-1.3.6-1.9.8.4 1.5 1.8 3.1 3.6 3.5.4.1.4.6.1.8-.6.4-1.4.5-2 .6-.2.4-.1 1-.6 1.1-.7.1-1.5-.2-2.4.2-1 .5-1.7 1.6-3.9 1.6s-2.9-1.1-3.9-1.6c-.9-.4-1.7-.1-2.4-.2-.5-.1-.4-.7-.6-1.1-.6-.1-1.4-.2-2-.6-.3-.2-.3-.7.1-.8 1.8-.4 3.2-2 3.6-3.5-.6-.2-1.4-.4-1.9-.8-.5-.5 0-1.2.6-1 .5.2 1 .3 1.4.1V7.8C6.9 4.7 9.1 2.5 12 2.5z"/></svg><span class="ltr">ailainchina</span></a></li>
+      <li><a class="pill" data-wa-hello target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span class="ltr">+966 50 923 2807</span></a></li>
+    </ul>
+    <div class="ltr">© <span id="yr">2026</span> Aila Boutique</div>
+  </div>
+</footer>
+
+<a class="float-wa" data-wa-hello target="_blank" rel="noopener" aria-label="WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg></a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2a9.9 9.9 0 0 0-8.5 15l-1.42 5.2 5.33-1.4A9.9 9.9 0 1 0 12.04 2zm0 18.1a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.16.83.84-3.08-.2-.32a8.2 8.2 0 1 1 7 3.9zm4.5-6.14c-.25-.12-1.46-.72-1.69-.8-.22-.08-.39-.12-.55.12-.16.25-.63.8-.78.97-.14.16-.29.18-.53.06a6.7 6.7 0 0 1-3.32-2.9c-.25-.43.25-.4.72-1.33.08-.16.04-.3-.02-.42-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47a.9.9 0 0 0-.65.3 2.74 2.74 0 0 0-.86 2.04c0 1.2.88 2.37 1 2.53.12.17 1.73 2.64 4.2 3.7 1.56.68 2.17.73 2.95.62.48-.07 1.46-.6 1.67-1.18.2-.58.2-1.07.14-1.18-.06-.1-.22-.16-.47-.29z"/></symbol>
+  <symbol id="i-tt" viewBox="0 0 24 24"><path fill="currentColor" d="M16.6 5.82A4.3 4.3 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 1 1-2.59-2.59c.27 0 .53.04.77.11V9.77a5.7 5.7 0 0 0-.77-.05 5.68 5.68 0 1 0 5.68 5.68V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3a4.3 4.3 0 0 1-3.24-1.48z"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+</svg>
+
+<script src="products.js"></script>
+<script>
+(function(){
+  var D = window.AILA;
+  var lang = (location.hash === "#en") ? "en" : "ar";
+  var active = "all";
+  var picks = {}; // id -> {colour:i, size:i, model:i}
+
+  var T = {
+    ar:{kicker:"متسوّقة شخصية من الصين",h1:"قطع مختارة بعناية،<br><em>تطلبينها برسالة واحدة</em>",
+      lead:"شنط وملابس وأحذية وإكسسوارات. اختاري القطعة واللون، ويفتح لك واتساب برسالة جاهزة باسمها.",
+      ctaShop:"تصفّحي القطع",ctaTt:"الجديد على تيك توك",f1:"التوصيل لدول الخليج",f2:"الطلب والاستفسار عبر واتساب",f3:"طلبات خاصة حسب رغبتك",
+      shopKicker:"التشكيلة الحالية",shopTitle:"القطع المتوفرة",shopSub:"اختاري اللون أو المقاس داخل البطاقة، ويدخل اختيارك في رسالة الطلب.",
+      all:"الكل",colour:"اللون",size:"المقاس",model:"الموديل",colours:"ألوان",order:"اطلبي عبر واتساب",orderS:"اطلبي",see:"شاهديها على تيك توك",
+      sar:"ر.س",ask:"اسألي عن السعر عبر واتساب",
+      spKicker:"طلب خاص",spTitle:"تبحثين عن قطعة معيّنة؟",spText:"اكتبي ما تبحثين عنه — الوصف أو اللون أو المقاس — ونرد عليك بالتوفر والسعر.",
+      also:"<b>وعندنا أيضاً:</b> عود هندي فاخر، زيوت، وكريمات سعودية — اسألينا عنها.",
+      spLabel:"ماذا تريدين أن نوفّر لك؟",spPh:"مثال: شنطة كتف بيج متوسطة الحجم",spHint:"لا يُحفظ ما تكتبينه في الموقع؛ يُنقل فقط إلى رسالة واتساب عند الضغط على الزر.",spBtn:"أرسلي الطلب عبر واتساب",
+      howKicker:"بسيطة",howTitle:"طريقة الطلب",s1t:"اختاري القطعة",s1p:"وحدّدي اللون أو المقاس إن وُجد.",s2t:"اضغطي «اطلبي عبر واتساب»",s2p:"تنفتح محادثة فيها رسالة جاهزة بتفاصيل القطعة.",s3t:"نؤكّد معك التفاصيل",s3p:"التوفّر وطريقة الدفع والتوصيل.",
+      ttTitle:"كل جديد ينزل أولاً على تيك توك",ttText:"صور وفيديو لكل قطعة من قريب. تابعينا لتصلك التشكيلات الجديدة.",ttBtn:"تابعي",
+      mHead:"السلام عليكم، أبغى أطلب من Aila Boutique:",mItem:"القطعة",mPrice:"السعر",mLink:"رابط القطعة",
+      mSpecial:"السلام عليكم، عندي طلب خاص من Aila Boutique:",mHello:"السلام عليكم، عندي استفسار عن منتجات Aila Boutique."},
+    en:{kicker:"Your personal shopper from China",h1:"Carefully chosen pieces,<br><em>ordered in one message</em>",
+      lead:"Bags, clothing, shoes and accessories. Pick the piece and colour, and WhatsApp opens with a ready message naming it.",
+      ctaShop:"Browse pieces",ctaTt:"New on TikTok",f1:"Delivery across the Gulf",f2:"Order and ask on WhatsApp",f3:"Special requests welcome",
+      shopKicker:"Current collection",shopTitle:"Available pieces",shopSub:"Choose a colour or size inside the card; your choice goes into the order message.",
+      all:"All",colour:"Colour",size:"Size",model:"Model",colours:"colours",order:"Order on WhatsApp",orderS:"Order",see:"See it on TikTok",
+      sar:"SAR",ask:"Ask for the price on WhatsApp",
+      spKicker:"Special request",spTitle:"Looking for a particular piece?",spText:"Write what you are looking for — description, colour or size — and we reply with availability and price.",
+      also:"<b>We also carry:</b> fine Indian oud, oils and Saudi creams — just ask.",
+      spLabel:"What would you like us to find?",spPh:"e.g. a medium beige shoulder bag",spHint:"Nothing you type is stored on this site; it only goes into the WhatsApp message when you press the button.",spBtn:"Send request on WhatsApp",
+      howKicker:"Simple",howTitle:"How to order",s1t:"Pick a piece",s1p:"And choose a colour or size if offered.",s2t:"Tap “Order on WhatsApp”",s2p:"A chat opens with a ready message describing the piece.",s3t:"We confirm the details",s3p:"Availability, payment and delivery.",
+      ttTitle:"Everything new appears on TikTok first",ttText:"Close-up photos and videos of every piece. Follow us for new arrivals.",ttBtn:"Follow",
+      mHead:"Hello, I would like to order from Aila Boutique:",mItem:"Item",mPrice:"Price",mLink:"Link",
+      mSpecial:"Hello, I have a special request for Aila Boutique:",mHello:"Hello, I have a question about Aila Boutique products."}
+  };
+
+  var ICONS = {
+    bag:'<path d="M15 27h34l-3.5 25a3 3 0 0 1-3 2.6H21.5a3 3 0 0 1-3-2.6z"/><path d="M24 27v-5a8 8 0 0 1 16 0v5"/><path d="M28 34h8"/>',
+    tote:'<path d="M12 25h40v27a3 3 0 0 1-3 3H15a3 3 0 0 1-3-3z"/><path d="M22 25c0-8 4-13 10-13s10 5 10 13"/><path d="M12 33h40"/><path d="M28 33v4h8v-4"/>',
+    cross:'<path d="M15 31h34v19a3 3 0 0 1-3 3H18a3 3 0 0 1-3-3z"/><path d="M15 31l17 11 17-11"/><path d="M17 31Q32 1 47 31"/><circle cx="32" cy="42" r="1.6"/>',
+    moon:'<path d="M9 30h46a23 23 0 0 1-46 0z"/><path d="M14 30c3-15 33-15 36 0"/><path d="M28 30v4h8v-4"/>',
+    backpack:'<path d="M17 24a7 7 0 0 1 7-7h16a7 7 0 0 1 7 7v28a3 3 0 0 1-3 3H20a3 3 0 0 1-3-3z"/><path d="M26 17v-4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v4"/><path d="M23 36h18v12H23z"/><path d="M17 30h30"/>',
+    jacket:'<path d="M24 9 14 13 6 40l6 2 4-14v27h32V28l4 14 6-2-8-27-10-4-8 11z"/><path d="M32 20v35"/><circle cx="35.5" cy="30" r="1.4"/><circle cx="35.5" cy="38" r="1.4"/><circle cx="35.5" cy="46" r="1.4"/><path d="M20 38h7M37 38h7"/>',
+    set:'<path d="M25 6 16 10l-6 13 5 2 3-6v12h28V19l3 6 5-2-6-13-9-4-7 9z"/><path d="M32 15v16"/><path d="M20 35h24l6 22H14z"/>',
+    cardigan:'<path d="M24 9 14 13 6 40l6 2 4-14v27h32V28l4 14 6-2-8-27-10-4"/><path d="M24 9l8 19 8-19"/><path d="M32 28v27"/><circle cx="34.5" cy="35" r="1.4"/><circle cx="34.5" cy="43" r="1.4"/><path d="M16 51h11M37 51h11"/>',
+    shoe:'<path d="M7 45c0-6 4-9 10-9 7 0 10-7 17-7 8 0 13 5 19 8 3 1.5 4 4 4 7v3H7z"/><path d="M7 47h50"/><path d="M28 33l5 6"/>',
+    box:'<path d="M10 28h44v24a2 2 0 0 1-2 2H12a2 2 0 0 1-2-2z"/><path d="M10 28l4-11h36l4 11"/><path d="M28 35h8v7h-8z"/><path d="M10 28h44"/>',
+    scarf:'<path d="M13 28a19 15 0 0 1 38 0z"/><path d="M13 28h42"/><path d="M22 34h20l-3 10 3 12h-8l-2-12-2 12h-8l3-12z"/>'
+  };
+
+  function wa(text){ return "https://wa.me/"+D.whatsapp+"?text="+encodeURIComponent(text); }
+  function esc(s){ return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+  function light(hex){ var h=hex.replace("#",""); var r=parseInt(h.substr(0,2),16),g=parseInt(h.substr(2,2),16),b=parseInt(h.substr(4,2),16); return (0.299*r+0.587*g+0.114*b) > 165; }
+  function nums(h){ return h.replace(/(\d[\d ×.]*\d)/g,'<span class="ltr">$1</span>'); }
+  function fmt(n){ return n.toLocaleString("en-US"); }
+  function L(pair){ return lang==="en" ? pair[1] : pair[0]; }
+
+  function state(p){
+    var s = picks[p.id] || (picks[p.id] = {});
+    ["colour","size","model"].forEach(function(k){ if(p.options[k] && s[k]==null) s[k]=0; });
+    var price = p.price;
+    if(p.priceBy && p.options[p.priceBy]) price = p.options[p.priceBy][s[p.priceBy]][2];
+    var tone = p.options.colour ? p.options.colour[s.colour][2] : p.tone;
+    return {s:s, price:price, tone:tone};
+  }
+
+  function message(p){
+    var t=T[lang], st=state(p), lines=[t.mHead, "• "+t.mItem+": "+(lang==="en"?p.name_en:p.name)];
+    ["model","colour","size"].forEach(function(k){ if(p.options[k]) lines.push("• "+t[k]+": "+L(p.options[k][st.s[k]])); });
+    if(st.price) lines.push("• "+t.mPrice+": "+fmt(st.price)+" "+t.sar);
+    if(p.tiktok) lines.push(t.mLink+": "+p.tiktok);
+    return lines.join("\n");
+  }
+
+  function optHTML(p,k,st){
+    var t=T[lang], list=p.options[k]; if(!list) return "";
+    return '<div class="opt"><span class="opt-l">'+t[k]+'</span><div class="chips" role="group" aria-label="'+t[k]+'">'+
+      list.map(function(o,i){
+        return '<button type="button" class="chip" data-p="'+p.id+'" data-k="'+k+'" data-i="'+i+'" aria-pressed="'+(st.s[k]===i)+'">'+
+          (k==="colour" ? '<i style="background:'+o[2]+'"></i>' : '')+'<span>'+nums(esc(L(o)))+'</span></button>';
+      }).join("")+'</div></div>';
+  }
+
+  function cardHTML(p){
+    var t=T[lang], st=state(p);
+    var name = lang==="en" ? p.name_en : p.name, note = lang==="en" ? p.note_en : p.note;
+    var nCol = p.options.colour ? p.options.colour.length : 0;
+    return '<article class="card" id="c-'+p.id+'">'+
+      '<div class="thumb'+(light(st.tone)?' light':'')+'" style="background-color:'+st.tone+'">'+
+        (nCol>1 ? '<span class="tag">'+nCol+' '+t.colours+'</span>' : '')+
+        '<div class="win"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICONS[p.icon]+'</svg></div>'+
+      '</div>'+
+      '<div class="body">'+
+        '<h3 class="name">'+esc(name)+'</h3>'+
+        '<p class="note">'+nums(esc(note))+'</p>'+
+        optHTML(p,"model",st)+optHTML(p,"colour",st)+optHTML(p,"size",st)+
+        (st.price ? '<div class="price">'+fmt(st.price)+' <small>'+t.sar+'</small></div>' : '<div class="price ask">'+t.ask+'</div>')+
+        '<a class="order" target="_blank" rel="noopener" href="'+esc(wa(message(p)))+'"><svg aria-hidden="true"><use href="#i-wa"/></svg><span class="f">'+t.order+'</span><span class="s">'+t.orderS+'</span></a>'+
+        (p.tiktok ? '<a class="see" target="_blank" rel="noopener" href="'+esc(p.tiktok)+'"><svg aria-hidden="true"><use href="#i-out"/></svg>'+t.see+'</a>' : '')+
+      '</div></article>';
+  }
+
+  function renderFilters(){
+    var f=document.getElementById("filters"), t=T[lang];
+    var keys=["all"].concat(Object.keys(D.categories).filter(function(k){ return D.products.some(function(p){return p.cat===k;}); }));
+    f.innerHTML = keys.map(function(k){
+      var n = k==="all" ? D.products.length : D.products.filter(function(p){return p.cat===k;}).length;
+      return '<button type="button" class="filter" data-k="'+k+'" aria-pressed="'+(k===active)+'">'+esc(k==="all"?t.all:D.categories[k][lang])+'<small>'+n+'</small></button>';
+    }).join("");
+  }
+  function renderGrid(){
+    var list = D.products.filter(function(p){ return active==="all" || p.cat===active; });
+    document.getElementById("grid").innerHTML = list.map(cardHTML).join("");
+  }
+
+  document.getElementById("filters").addEventListener("click",function(e){
+    var b=e.target.closest(".filter"); if(!b) return; active=b.dataset.k; renderFilters(); renderGrid();
+  });
+  document.getElementById("grid").addEventListener("click",function(e){
+    var c=e.target.closest(".chip"); if(!c) return;
+    var p=D.products.filter(function(x){return x.id===c.dataset.p;})[0];
+    state(p).s[c.dataset.k]=+c.dataset.i;
+    var old=document.getElementById("c-"+p.id), tmp=document.createElement("div");
+    tmp.innerHTML=cardHTML(p);
+    var nu=tmp.firstChild, oth=old.querySelector(".thumb"), nth=nu.querySelector(".thumb");
+    old.replaceChild(nu.querySelector(".body"), old.querySelector(".body"));
+    oth.className=nth.className; oth.style.backgroundColor=nth.style.backgroundColor; oth.innerHTML=nth.innerHTML;
+    var again=old.querySelector('.chip[data-k="'+c.dataset.k+'"][data-i="'+c.dataset.i+'"]'); if(again) again.focus();
+  });
+
+  function updateSend(){
+    var v=document.getElementById("req").value.trim();
+    document.getElementById("send").href = wa(T[lang].mSpecial+"\n"+v);
+  }
+
+  function applyLang(){
+    var t=T[lang], root=document.documentElement;
+    root.lang=lang; root.dir = lang==="ar" ? "rtl" : "ltr";
+    document.querySelectorAll("[data-i18n]").forEach(function(el){ el.textContent=t[el.dataset.i18n]; });
+    document.querySelectorAll("[data-i18n-html]").forEach(function(el){ el.innerHTML=t[el.dataset.i18nHtml]; });
+    document.querySelectorAll("[data-i18n-ph]").forEach(function(el){ el.placeholder=t[el.dataset.i18nPh]; });
+    document.getElementById("lang").textContent = lang==="ar" ? "EN" : "عربي";
+    document.getElementById("filters").setAttribute("aria-label", lang==="ar" ? "الفئات" : "Categories");
+    document.querySelectorAll("[data-wa-hello]").forEach(function(a){ a.href=wa(t.mHello); });
+    updateSend(); renderFilters(); renderGrid();
+  }
+
+  document.querySelectorAll("[data-tiktok]").forEach(function(a){ a.href=D.tiktok; });
+  document.querySelectorAll("[data-snap]").forEach(function(a){ a.href=D.snapchat; });
+  document.getElementById("yr").textContent = new Date().getFullYear();
+  document.getElementById("req").addEventListener("input", updateSend);
+  document.getElementById("lang").addEventListener("click", function(){
+    lang = lang==="ar" ? "en" : "ar";
+    history.replaceState(null,"", lang==="en" ? "#en" : location.pathname);
+    applyLang();
+  });
+  applyLang();
+})();
+</script>
+</body>
+</html>
