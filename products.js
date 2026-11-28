@@ -9,6 +9,7 @@
      price    السعر بالريال رقماً، أو null فيظهر «اسألي عن السعر»
      options  خيارات يختارها العميل (لون/مقاس/موديل) وتدخل في رسالة واتساب
      tiktok   رابط المنشور على تيك توك (يظهر زر «شاهدي القطعة»)
+     tags     مجموعات يظهر فيها المنتج: winter | occasion (اختياري)
      img      صورة المنتج (مجلد img/، مقاس 800×1000 WebP). بدونها تظهر بطاقة ملوّنة برسمة.
               ولصورة خاصة بكل لون: أضف مسار الصورة كعنصر رابع في خيار اللون.
    ========================================================= */
@@ -26,8 +27,28 @@ window.AILA = {
     gifts: { ar: "إكسسوارات وهدايا", en: "Accessories & gifts" }
   },
 
+  /* مجموعات الصفحة الرئيسية (بنرات). type:"newest" = أحدث منشورات تيك توك تلقائيًا،
+     type:"tag" = المنتجات التي فيها tags: ["<الاسم>"]. imgs = صورتا البنر. */
+  collections: {
+    new:      { type: "newest", count: 8, imgs: ["img/a06.webp","img/a09.webp"],
+                ar: "وصل حديثًا", en: "Just in",
+                sub: "آخر القطع التي نزلت على حسابنا في تيك توك.", sub_en: "The latest pieces posted on our TikTok." },
+    winter:   { type: "tag", imgs: ["img/w05.webp","img/s04.webp"],
+                ar: "دفء الشتاء", en: "Winter warmth",
+                sub: "كارديغانات وجواكيت وبوتات بفرو لموسم البرد.", sub_en: "Cardigans, jackets and fur-lined boots for the cold season." },
+    occasion: { type: "tag", imgs: ["img/s02.webp","img/a11.webp"],
+                ar: "إطلالة المناسبات", en: "Occasion looks",
+                sub: "شنط سهرة وكعوب دانتيل وساتان لمناسباتك.", sub_en: "Evening bags and lace and satin heels for your occasions." }
+  },
+
+  /* «أبرز المنتجات» في الصفحة الرئيسية — بالترتيب */
+  featured: ["a02","w01","a04","a10","w03","a11","a12","w04"],
+
+  /* صورة كل قسم في مربعات الأقسام */
+  categoryImg: { bags: "img/a03.webp", wear: "img/w02.webp", shoes: "img/s03.webp", gifts: "img/g02.webp" },
+
   products: [
-    { id: "a01", img: "img/a01.webp", cat: "bags", icon: "tote", tone: "#1F1B19", price: 1950,
+    { id: "a01", tags: ["occasion"], img: "img/a01.webp", cat: "bags", icon: "tote", tone: "#1F1B19", price: 1950,
       name: "شنطة يد بتفاصيل ذهبية", name_en: "Handbag with gold details",
       note: "مقابض أنيقة وجيب أمامي بسحّاب ذهبي، تصميم واسع للعمل والسفر والمناسبات.",
       note_en: "Elegant handles and a front gold zip pocket; roomy for work, travel and occasions.",
@@ -62,7 +83,7 @@ window.AILA = {
       options: {},
       tiktok: "https://www.tiktok.com/@aila.5555/video/7712766747262192904" },
 
-    { id: "a06", img: "img/a06.webp", cat: "bags", icon: "cross", tone: "#2A2522", price: 1400,
+    { id: "a06", tags: ["occasion"], img: "img/a06.webp", cat: "bags", icon: "cross", tone: "#2A2522", price: 1400,
       name: "شنطة بسلسلة وقفل ذهبي", name_en: "Bag with gold chain and clasp",
       note: "تقسيمات داخلية مرتبة، للإطلالات اليومية والسهرات.",
       note_en: "Neat inner compartments; for everyday looks and evenings.",
@@ -93,14 +114,14 @@ window.AILA = {
       },
       tiktok: "https://www.tiktok.com/@aila.5555/photo/7712755934870768903" },
 
-    { id: "a10", img: "img/a10.webp", cat: "bags", icon: "bag", tone: "#C79A6B", price: null,
+    { id: "a10", tags: ["winter"], img: "img/a10.webp", cat: "bags", icon: "bag", tone: "#C79A6B", price: null,
       name: "شنطة شامواه بحواف فرو", name_en: "Suede bag with fur trim",
       note: "لون جملي دافئ مع حواف فرو أبيض، للإطلالات الشتوية.",
       note_en: "Warm camel with white fur trim, for winter looks.",
       options: {},
       tiktok: "https://www.tiktok.com/@aila.5555/photo/7711624430744538376" },
 
-    { id: "a11", img: "img/a11.webp", cat: "bags", icon: "cross", tone: "#EDE6DA", price: null,
+    { id: "a11", tags: ["occasion"], img: "img/a11.webp", cat: "bags", icon: "cross", tone: "#EDE6DA", price: null,
       name: "شنطة بيضاء مبطّنة بحبيبات ذهبية", name_en: "White quilted bag with gold studs",
       note: "تصميم مربعات مبطّن، قفل أمامي ذهبي وسلسلة ذهبية للحمل، للمناسبات والطلعات.",
       note_en: "Quilted design, gold front clasp and gold chain; for occasions and outings.",
@@ -114,7 +135,7 @@ window.AILA = {
       options: {},
       tiktok: "https://www.tiktok.com/@aila.5555/photo/7711339250460921089" },
 
-    { id: "w05", img: "img/w05.webp", cat: "wear", icon: "cardigan", tone: "#E7B9BE", price: null,
+    { id: "w05", tags: ["winter"], img: "img/w05.webp", cat: "wear", icon: "cardigan", tone: "#E7B9BE", price: null,
       name: "كارديغان كشمير وردي", name_en: "Pink cashmere cardigan",
       note: "تطريز ورود ناعمة ولمسات لؤلؤية، 99% كشمير حسب المنشور.",
       note_en: "Soft rose embroidery and pearl touches; 99% cashmere per the post.",
@@ -128,42 +149,42 @@ window.AILA = {
       options: { size: [["S","S"],["M","M"],["L","L"],["XL","XL"]] },
       tiktok: "https://www.tiktok.com/@aila.5555/photo/7712404990333111559" },
 
-    { id: "w02", img: "img/w02.webp", cat: "wear", icon: "jacket", tone: "#1E1C1C", price: 1200,
+    { id: "w02", tags: ["winter"], img: "img/w02.webp", cat: "wear", icon: "jacket", tone: "#1E1C1C", price: 1200,
       name: "جاكيت تويد أسود", name_en: "Black tweed jacket",
       note: "أزرار حمراء وأربعة جيوب أمامية، ببطانة من الحرير حسب بطاقة الخامة.",
       note_en: "Red buttons and four front pockets; silk lining per the fabric label.",
       options: {},
       tiktok: "https://www.tiktok.com/@aila.5555/photo/7712036309866466567" },
 
-    { id: "w03", img: "img/w03.webp", cat: "wear", icon: "cardigan", tone: "#26408B", price: 650,
+    { id: "w03", tags: ["winter"], img: "img/w03.webp", cat: "wear", icon: "cardigan", tone: "#26408B", price: 650,
       name: "كارديغان أزرق ملكي", name_en: "Royal blue cardigan",
       note: "تفاصيل محبوكة بارزة وأزرار ذهبية وحواف بيضاء.",
       note_en: "Raised knit details, gold buttons and white trims.",
       options: {},
       tiktok: "https://www.tiktok.com/@aila.5555/photo/7712400201448721682" },
 
-    { id: "w04", img: "img/w04.webp", cat: "wear", icon: "jacket", tone: "#8E8C8A", price: 650,
+    { id: "w04", tags: ["winter"], img: "img/w04.webp", cat: "wear", icon: "jacket", tone: "#8E8C8A", price: 650,
       name: "جاكيت شتوي رمادي", name_en: "Grey winter jacket",
       note: "بقبعة وسحّاب أمامي وجيوب، بحواف بيضاء.",
       note_en: "Hooded, front zip and pockets, with white trims.",
       options: {},
       tiktok: "https://www.tiktok.com/@aila.5555/photo/7712395981467258119" },
 
-    { id: "s02", img: "img/s02.webp", cat: "shoes", icon: "shoe", tone: "#8E1F2A", price: null,
+    { id: "s02", tags: ["occasion"], img: "img/s02.webp", cat: "shoes", icon: "shoe", tone: "#8E1F2A", price: null,
       name: "كعب أحمر بالدانتيل والساتان", name_en: "Red lace and satin heels",
       note: "دانتيل ناعم مع مقدّمة ساتان، للسهرات والمناسبات.",
       note_en: "Soft lace with a satin toe, for evenings and occasions.",
       options: {},
       tiktok: "https://www.tiktok.com/@aila.5555/photo/7711334506581773576" },
 
-    { id: "s03", img: "img/s03.webp", cat: "shoes", icon: "shoe", tone: "#E9DDD0", price: null,
+    { id: "s03", tags: ["occasion"], img: "img/s03.webp", cat: "shoes", icon: "shoe", tone: "#E9DDD0", price: null,
       name: "كعب مدبّب بالدانتيل ولمسة ذهبية", name_en: "Pointed lace heels with gold tip",
       note: "تصميم أنثوي بتفاصيل دانتيل ومقدّمة ذهبية، بأربعة ألوان.",
       note_en: "Feminine design with lace details and a gold tip, in four colours.",
       options: { colour: [["عنابي","Burgundy","#6E1F2B"],["وردي","Pink","#E9B8BE"],["أسود","Black","#1F1B19"],["أوف وايت","Off-white","#EFE9DF"]] },
       tiktok: "https://www.tiktok.com/@aila.5555/photo/7711317361264971026" },
 
-    { id: "s04", img: "img/s04.webp", cat: "shoes", icon: "shoe", tone: "#D9C3A5", price: null,
+    { id: "s04", tags: ["winter"], img: "img/s04.webp", cat: "shoes", icon: "shoe", tone: "#D9C3A5", price: null,
       name: "بوت شتوي بفرو", name_en: "Fur-lined winter boots",
       note: "بوت دافئ بفرو من الداخل وأربطة، من تشكيلة الشتاء — اسألي عن الألوان المتوفرة.",
       note_en: "Warm fur-lined laced boots from the winter range — ask for available colours.",
@@ -198,7 +219,7 @@ window.AILA = {
       options: {},
       tiktok: "https://www.tiktok.com/@aila.5555/photo/7712390935853813010" },
 
-    { id: "g02", img: "img/g02.webp", cat: "gifts", icon: "scarf", tone: "#B9A895", price: 850,
+    { id: "g02", tags: ["winter"], img: "img/g02.webp", cat: "gifts", icon: "scarf", tone: "#B9A895", price: 850,
       name: "طقم شال وقبعة", name_en: "Scarf and cap set",
       note: "ملمس ناعم بألوان شتوية سهلة التنسيق — السعر للطقم.",
       note_en: "Soft touch in easy winter colours — price is for the set.",
