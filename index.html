@@ -91,6 +91,9 @@
   .thumb.light .win{background:rgba(255,255,255,.42)}
   .thumb svg{width:56%;height:auto;color:rgba(255,255,255,.92);transition:color .35s ease}
   .thumb.light svg{color:rgba(58,51,48,.78)}
+  .thumb.photo{aspect-ratio:4/5;padding:0;display:block;background-image:linear-gradient(180deg,rgba(255,255,255,.18),rgba(0,0,0,.04))}
+  .thumb.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s ease}
+  .thumb.photo img.in{opacity:1}
   .tag{position:absolute;top:10px;inset-inline-start:10px;background:rgba(255,255,255,.9);color:var(--ink);font-size:12px;border-radius:999px;padding:1px 10px}
   .body{padding:12px 12px 14px;display:flex;flex-direction:column;gap:7px;flex:1}
   .name{font-size:15.5px;line-height:1.55;margin:0}
@@ -269,7 +272,7 @@
       ctaShop:"تصفّحي القطع",ctaTt:"الجديد على تيك توك",f1:"التوصيل لدول الخليج",f2:"الطلب والاستفسار عبر واتساب",f3:"طلبات خاصة حسب رغبتك",
       shopKicker:"التشكيلة الحالية",shopTitle:"القطع المتوفرة",shopSub:"اختاري اللون أو المقاس داخل البطاقة، ويدخل اختيارك في رسالة الطلب.",
       all:"الكل",colour:"اللون",size:"المقاس",model:"الموديل",colours:"ألوان",order:"اطلبي عبر واتساب",orderS:"اطلبي",see:"شاهديها على تيك توك",
-      sar:"ر.س",ask:"اسألي عن السعر عبر واتساب",
+      sar:"ر.س",ask:"السعر عند الطلب",
       spKicker:"طلب خاص",spTitle:"تبحثين عن قطعة معيّنة؟",spText:"اكتبي ما تبحثين عنه — الوصف أو اللون أو المقاس — ونرد عليك بالتوفر والسعر.",
       also:"<b>وعندنا أيضاً:</b> عود هندي فاخر، زيوت، وكريمات سعودية — اسألينا عنها.",
       spLabel:"ماذا تريدين أن نوفّر لك؟",spPh:"مثال: شنطة كتف بيج متوسطة الحجم",spHint:"لا يُحفظ ما تكتبينه في الموقع؛ يُنقل فقط إلى رسالة واتساب عند الضغط على الزر.",spBtn:"أرسلي الطلب عبر واتساب",
@@ -282,7 +285,7 @@
       ctaShop:"Browse pieces",ctaTt:"New on TikTok",f1:"Delivery across the Gulf",f2:"Order and ask on WhatsApp",f3:"Special requests welcome",
       shopKicker:"Current collection",shopTitle:"Available pieces",shopSub:"Choose a colour or size inside the card; your choice goes into the order message.",
       all:"All",colour:"Colour",size:"Size",model:"Model",colours:"colours",order:"Order on WhatsApp",orderS:"Order",see:"See it on TikTok",
-      sar:"SAR",ask:"Ask for the price on WhatsApp",
+      sar:"SAR",ask:"Price on request",
       spKicker:"Special request",spTitle:"Looking for a particular piece?",spText:"Write what you are looking for — description, colour or size — and we reply with availability and price.",
       also:"<b>We also carry:</b> fine Indian oud, oils and Saudi creams — just ask.",
       spLabel:"What would you like us to find?",spPh:"e.g. a medium beige shoulder bag",spHint:"Nothing you type is stored on this site; it only goes into the WhatsApp message when you press the button.",spBtn:"Send request on WhatsApp",
@@ -319,7 +322,8 @@
     var price = p.price;
     if(p.priceBy && p.options[p.priceBy]) price = p.options[p.priceBy][s[p.priceBy]][2];
     var tone = p.options.colour ? p.options.colour[s.colour][2] : p.tone;
-    return {s:s, price:price, tone:tone};
+    var img = (p.options.colour && p.options.colour[s.colour][3]) || p.img || null;
+    return {s:s, price:price, tone:tone, img:img};
   }
 
   function message(p){
@@ -344,9 +348,10 @@
     var name = lang==="en" ? p.name_en : p.name, note = lang==="en" ? p.note_en : p.note;
     var nCol = p.options.colour ? p.options.colour.length : 0;
     return '<article class="card" id="c-'+p.id+'">'+
-      '<div class="thumb'+(light(st.tone)?' light':'')+'" style="background-color:'+st.tone+'">'+
+      '<div class="thumb'+(st.img?' photo':'')+(light(st.tone)?' light':'')+'" style="background-color:'+st.tone+'">'+
+        (st.img ? '<img src="'+esc(st.img)+'" alt="'+esc(name)+'" width="800" height="1000" loading="lazy" decoding="async" onload="this.classList.add(\'in\')">'
+                : '<div class="win"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICONS[p.icon]+'</svg></div>')+
         (nCol>1 ? '<span class="tag">'+nCol+' '+t.colours+'</span>' : '')+
-        '<div class="win"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICONS[p.icon]+'</svg></div>'+
       '</div>'+
       '<div class="body">'+
         '<h3 class="name">'+esc(name)+'</h3>'+
